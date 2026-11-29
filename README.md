@@ -39,27 +39,6 @@ A mobile-first Progressive Web App (PWA) for creating and tracking daily **LPG c
 | `manifest.json` | PWA name, colours and icons |
 | `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`, `apple-touch-icon.png` | App icons |
 
-## Setup
-
-1. **Create a Firebase project** at https://console.firebase.google.com and register a **Web app**.
-2. Paste the web config into `FIREBASE_CONFIG` near the top of the script in `index.html`.
-3. **Authentication → Sign-in method:** enable **Email/Password**.
-4. **Firestore Database:** create a database (production mode).
-5. **Firestore → Rules:** publish these rules so each login can only access its own data:
-
-```
-rules_version = '2';
-service cloud.firestore {
-  match /databases/{database}/documents {
-    match /users/{uid}/{document=**} {
-      allow read, write: if request.auth != null && request.auth.uid == uid;
-    }
-  }
-}
-```
-
-6. Upload all files to a GitHub repository (same folder, no sub-folders) and enable **Settings → Pages** (branch `main`, folder `/ (root)`).
-7. **Authentication → Settings → Authorized domains:** add `your-username.github.io`.
 
 ## Data structure
 
